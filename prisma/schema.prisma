@@ -1,0 +1,32 @@
+// This is your Prisma schema file,
+// learn more about the docs: https://pris.ly/d/prisma-schema
+//
+// CATATAN: Runtime aplikasi memakai @libsql/client langsung (lihat
+// src/lib/db.ts) supaya kompatibel penuh dengan Turso + Vercel.
+// Schema di bawah ini hanya cerminan struktur tabel untuk keperluan
+// tooling Prisma (db push / studio) pada development lokal.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Guest {
+  id        String   @id
+  code      String   @unique
+  name      String
+  createdAt DateTime @default(now())
+}
+
+model Rsvp {
+  id         String   @id
+  name       String
+  attendance String // "hadir" | "tidak" | "ragu"
+  count      Int      @default(1)
+  message    String?
+  createdAt  DateTime @default(now())
+}
