@@ -110,21 +110,11 @@ export default function Invitation() {
           {/* Slide 2 — pembuka QS. Ar-Rum: 21 */}
           <VideoSlide src={ASSET.opening} fill={false} />
 
-          {/* Slide 3 — kartu ayat (ukuran page ngikutin ukuran gambar) */}
-          <ImageSlide
-            src={ASSET.quote}
-            alt="Ayat suci QS. Ar-Rum: 21"
-            imgWidth={1080}
-            imgHeight={1070}
-          />
+          {/* Slide 3 — kartu ayat (pakai video SLIDE3.mp4) */}
+          <VideoSlide src={ASSET.quote} fill={false} />
 
-          {/* Slide 4 — the groom & the bride */}
-          <ImageSlide
-            src={ASSET.couple}
-            alt="Maestro & Farida"
-            imgWidth={1080}
-            imgHeight={1920}
-          />
+          {/* Slide 4 — the groom & the bride (pakai video SLIDE4.mp4) */}
+          <VideoSlide src={ASSET.couple} fill={false} />
 
           {/* Slide 5 — counting days + countdown di border atas video */}
           <CountdownSlide />
