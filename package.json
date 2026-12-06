@@ -1,5 +1,5 @@
 {
-  "name": "nextjs_tailwind_shadcn_ts",
+  "name": "sageolive",
   "version": "0.2.1",
   "scripts": {
   "dev": "next dev -p 3000 2>&1 | tee dev.log",
