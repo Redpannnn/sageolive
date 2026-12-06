@@ -63,13 +63,13 @@ export default function CountdownSlide() {
             }}
           >
             <span
-              className="font-semibold leading-none text-[#7d4653]"
+              className="font-semibold leading-none text-[#454229]"
               style={{ fontSize: numFont ? `${numFont}px` : "1rem" }}
             >
               {values[i]}
             </span>
             <span
-              className="mt-[0.35em] font-medium uppercase tracking-widest text-[#a5767f]"
+              className="mt-[0.35em] font-medium uppercase tracking-widest text-[#454229]/80"
               style={{ fontSize: labelFont ? `${labelFont}px` : "0.6rem" }}
             >
               {LABELS[i]}
