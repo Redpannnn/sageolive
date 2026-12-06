@@ -38,9 +38,9 @@ const ATTENDANCE_OPTIONS = [
 ];
 
 const ATTENDANCE_BADGE: Record<string, { label: string; className: string }> = {
-  hadir: { label: "Hadir", className: "bg-[#9d5c63] text-white" },
-  tidak: { label: "Tidak Hadir", className: "bg-[#8b5e52]/15 text-[#8b5e52]" },
-  ragu: { label: "Masih Ragu", className: "bg-[#a9834b]/15 text-[#a9834b]" },
+  hadir: { label: "Hadir", className: "bg-[#454229] text-white" },
+  tidak: { label: "Tidak Hadir", className: "bg-[#6e6a4a]/15 text-[#6e6a4a]" },
+  ragu: { label: "Masih Ragu", className: "bg-[#8c8454]/15 text-[#8c8454]" },
 };
 
 /** Format waktu relatif sederhana (contoh: "2 jam lalu"). */
@@ -147,18 +147,18 @@ export default function RsvpSlide({ guestName }: RsvpSlideProps) {
         aria-hidden
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 bg-[#fdf0f1]/40" aria-hidden />
+      <div className="absolute inset-0 bg-[#f4f3ec]/40" aria-hidden />
 
       <div className="relative z-10 mx-auto w-full max-w-[420px] px-5 py-16">
         <header className="text-center">
-          <p className="flex items-center justify-center gap-2 text-[11px] font-medium uppercase tracking-[0.3em] text-[#b58f96]">
+          <p className="flex items-center justify-center gap-2 text-[11px] font-medium uppercase tracking-[0.3em] text-[#454229]/75">
             <MessageCircleHeart className="h-3.5 w-3.5" aria-hidden />
             RSVP
           </p>
-          <h2 className="mt-2 font-script text-4xl text-[#7d4653]">
+          <h2 className="mt-2 font-script text-4xl text-[#454229]">
             Kehadiran & Doa Restu
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#7d4653]/80">
+          <p className="mt-3 text-sm leading-relaxed text-[#454229]/80">
             Mohon konfirmasi kehadiran Anda dan tinggalkan ucapan serta doa
             untuk kami.
           </p>
@@ -167,10 +167,10 @@ export default function RsvpSlide({ guestName }: RsvpSlideProps) {
         {/* Form RSVP */}
         <form
           onSubmit={handleSubmit}
-          className="mt-7 rounded-[2rem] border border-white/70 bg-white/80 p-6 shadow-[0_20px_60px_rgba(125,70,83,0.22)] backdrop-blur-md"
+          className="mt-7 rounded-[2rem] border border-white/70 bg-white/80 p-6 shadow-[0_20px_60px_rgba(69,66,41,0.22)] backdrop-blur-md"
         >
           <div className="space-y-1.5">
-            <Label htmlFor="rsvp-name" className="text-[#7d4653]">
+            <Label htmlFor="rsvp-name" className="text-[#454229]">
               Nama
             </Label>
             <Input
@@ -179,12 +179,12 @@ export default function RsvpSlide({ guestName }: RsvpSlideProps) {
               onChange={(e) => setNameOverride(e.target.value)}
               placeholder="Nama Anda"
               maxLength={100}
-              className="rounded-xl border-[#9d5c63]/30 bg-white/90 focus-visible:ring-[#9d5c63]/40"
+              className="rounded-xl border-[#454229]/30 bg-white/90 text-[#454229] focus-visible:ring-[#454229]/40"
             />
           </div>
 
           <div className="mt-4 space-y-1.5">
-            <Label className="text-[#7d4653]">Konfirmasi Kehadiran</Label>
+            <Label className="text-[#454229]">Konfirmasi Kehadiran</Label>
             <RadioGroup
               value={attendance}
               onValueChange={setAttendance}
@@ -193,11 +193,7 @@ export default function RsvpSlide({ guestName }: RsvpSlideProps) {
               {ATTENDANCE_OPTIONS.map((opt) => (
                 <Label
                   key={opt.value}
-                  htmlFor={`att-${opt.value}`}
-                  className="flex cursor-pointer flex-col items-center gap-1.5 rounded-xl border border-[#9d5c63]/25 bg-white/90 px-2 py-3 text-xs font-medium text-[#7d4653] transition hover:border-[#9d5c63]/50 has-[[data-state=checked]]:border-[#9d5c63] has-[[data-state=checked]]:bg-[#9d5c63] has-[[data-state=checked]]:text-white"
-                >
-                  <RadioGroupItem
-                    id={`att-${opt.value}`}
+                  htmlFor={`att-${opt.value}`} className="flex cursor-pointer flex-col items-center gap-1.5 rounded-xl border border-[#454229]/25 bg-white/90 px-2 py-3 text-xs font-medium text-[#454229] transition hover:border-[#454229]/50 has-[[data-state=checked]]:border-[#454229] has-[[data-state=checked]]:bg-[#454229] has-[[data-state=checked]]:text-white" > <RadioGroupItem id={`att-${opt.value}`}
                     value={opt.value}
                     className="sr-only"
                   />
@@ -208,13 +204,13 @@ export default function RsvpSlide({ guestName }: RsvpSlideProps) {
           </div>
 
           <div className="mt-4 space-y-1.5">
-            <Label htmlFor="rsvp-count" className="text-[#7d4653]">
+            <Label htmlFor="rsvp-count" className="text-[#454229]">
               Jumlah Hadir
             </Label>
             <Select value={count} onValueChange={setCount}>
               <SelectTrigger
                 id="rsvp-count"
-                className="w-full rounded-xl border-[#9d5c63]/30 bg-white/90 focus-visible:ring-[#9d5c63]/40"
+                className="w-full rounded-xl border-[#454229]/30 bg-white/90 text-[#454229] focus-visible:ring-[#454229]/40"
               >
                 <SelectValue placeholder="Pilih jumlah" />
               </SelectTrigger>
@@ -229,7 +225,7 @@ export default function RsvpSlide({ guestName }: RsvpSlideProps) {
           </div>
 
           <div className="mt-4 space-y-1.5">
-            <Label htmlFor="rsvp-message" className="text-[#7d4653]">
+            <Label htmlFor="rsvp-message" className="text-[#454229]">
               Ucapan & Doa
             </Label>
             <Textarea
@@ -239,9 +235,9 @@ export default function RsvpSlide({ guestName }: RsvpSlideProps) {
               placeholder="Tuliskan ucapan dan doa restu Anda..."
               rows={4}
               maxLength={500}
-              className="resize-none rounded-xl border-[#9d5c63]/30 bg-white/90 focus-visible:ring-[#9d5c63]/40"
+              className="resize-none rounded-xl border-[#454229]/30 bg-white/90 text-[#454229] focus-visible:ring-[#454229]/40"
             />
-            <p className="text-right text-[11px] text-[#b58f96]">
+            <p className="text-right text-[11px] text-[#454229]/70">
               {message.length}/500
             </p>
           </div>
@@ -249,7 +245,7 @@ export default function RsvpSlide({ guestName }: RsvpSlideProps) {
           <Button
             type="submit"
             disabled={sending}
-            className="mt-3 w-full gap-2 rounded-full bg-[#9d5c63] py-3 text-sm font-medium shadow-lg shadow-[#9d5c63]/30 hover:bg-[#8a4e55]"
+            className="mt-3 w-full gap-2 rounded-full bg-[#454229] py-3 text-sm font-medium text-white shadow-lg shadow-[#454229]/30 hover:bg-[#35331f]"
           >
             {sending ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
@@ -262,17 +258,17 @@ export default function RsvpSlide({ guestName }: RsvpSlideProps) {
 
         {/* Daftar ucapan — tampil langsung di website */}
         <div className="mt-8">
-          <h3 className="text-center text-sm font-semibold uppercase tracking-[0.2em] text-[#7d4653]">
+          <h3 className="text-center text-sm font-semibold uppercase tracking-[0.2em] text-[#454229]">
             Ucapan & Doa ({ucapan.length})
           </h3>
 
           <div className="ucapan-scroll mt-4 max-h-96 space-y-3 overflow-y-auto rounded-[1.5rem] border border-white/60 bg-white/60 p-4 backdrop-blur-sm">
             {loadingUcapan ? (
-              <div className="flex items-center justify-center py-8 text-[#b58f96]">
+              <div className="flex items-center justify-center py-8 text-[#454229]/75">
                 <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
               </div>
             ) : ucapan.length === 0 ? (
-              <p className="py-8 text-center text-sm text-[#7d4653]/70">
+              <p className="py-8 text-center text-sm text-[#454229]/70">
                 Belum ada ucapan. Jadilah yang pertama memberi doa restu!
               </p>
             ) : (
@@ -285,40 +281,21 @@ export default function RsvpSlide({ guestName }: RsvpSlideProps) {
                     className="animate-fade-in rounded-2xl bg-white/85 p-4 shadow-sm"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#9d5c63]/12 text-sm font-semibold text-[#9d5c63]">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#454229]/12 text-sm font-semibold text-[#454229]">
                         {u.name.slice(0, 1).toUpperCase()}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold text-[#7d4653]">
+                        <p className="truncate text-sm font-semibold text-[#454229]">
                           {u.name}
                           {u.count > 1 && (
-                            <span className="ml-1.5 text-xs font-normal text-[#b58f96]">
+                            <span className="ml-1.5 text-xs font-normal text-[#454229]/70">
                               ({u.count} orang)
                             </span>
                           )}
                         </p>
-                        <p className="text-[11px] text-[#b58f96]">
+                        <p className="text-[11px] text-[#454229]/70">
                           {timeAgo(u.createdAt)}
                         </p>
                       </div>
                       <span
-                        className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold ${badge.className}`}
-                      >
-                        {badge.label}
-                      </span>
-                    </div>
-                    {u.message && (
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#7d4653]/90">
-                        {u.message}
-                      </p>
-                    )}
-                  </article>
-                );
-              })
-            )}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+                        className={`shrink-0 rounded-full px
