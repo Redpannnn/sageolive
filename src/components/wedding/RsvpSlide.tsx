@@ -219,4 +219,106 @@ export default function RsvpSlide({ guestName }: RsvpSlideProps) {
                 <SelectValue placeholder="Pilih jumlah" />
               </SelectTrigger>
               <SelectContent>
-                {[1, 2
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <SelectItem key={n} value={String(n)}>
+                    {n} orang
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="mt-4 space-y-1.5">
+            <Label htmlFor="rsvp-message" className="text-[#454229]">
+              Ucapan & Doa
+            </Label>
+            <Textarea
+              id="rsvp-message"
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder="Tuliskan ucapan dan doa restu Anda..."
+              rows={4}
+              maxLength={500}
+              className="resize-none rounded-xl border-[#454229]/30 bg-white/90 text-[#454229] focus-visible:ring-[#454229]/40"
+            />
+            <p className="text-right text-[11px] text-[#454229]/70">
+              {message.length}/500
+            </p>
+          </div>
+
+          <Button
+            type="submit"
+            disabled={sending}
+            className="mt-3 w-full gap-2 rounded-full bg-[#454229] py-3 text-sm font-medium text-white shadow-lg shadow-[#454229]/30 hover:bg-[#35331f]"
+          >
+            {sending ? (
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+            ) : (
+              <Send className="h-4 w-4" aria-hidden />
+            )}
+            {sending ? "Mengirim..." : "Kirim Ucapan"}
+          </Button>
+        </form>
+
+        {/* Daftar ucapan — tampil langsung di website */}
+        <div className="mt-8">
+          <h3 className="text-center text-sm font-semibold uppercase tracking-[0.2em] text-[#454229]">
+            Ucapan & Doa ({ucapan.length})
+          </h3>
+
+          <div className="ucapan-scroll mt-4 max-h-96 space-y-3 overflow-y-auto rounded-[1.5rem] border border-white/60 bg-white/60 p-4 backdrop-blur-sm">
+            {loadingUcapan ? (
+              <div className="flex items-center justify-center py-8 text-[#454229]/75">
+                <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
+              </div>
+            ) : ucapan.length === 0 ? (
+              <p className="py-8 text-center text-sm text-[#454229]/70">
+                Belum ada ucapan. Jadilah yang pertama memberi doa restu!
+              </p>
+            ) : (
+              ucapan.map((u) => {
+                const badge =
+                  ATTENDANCE_BADGE[u.attendance] ?? ATTENDANCE_BADGE.ragu;
+                return (
+                  <article
+                    key={u.id}
+                    className="animate-fade-in rounded-2xl bg-white/85 p-4 shadow-sm"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#454229]/12 text-sm font-semibold text-[#454229]">
+                        {u.name.slice(0, 1).toUpperCase()}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-semibold text-[#454229]">
+                          {u.name}
+                          {u.count > 1 && (
+                            <span className="ml-1.5 text-xs font-normal text-[#454229]/70">
+                              ({u.count} orang)
+                            </span>
+                          )}
+                        </p>
+                        <p className="text-[11px] text-[#454229]/70">
+                          {timeAgo(u.createdAt)}
+                        </p>
+                      </div>
+                      <span
+                        className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold ${badge.className}`}
+                      >
+                        {badge.label}
+                      </span>
+                    </div>
+                    {u.message && (
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#454229]/90">
+                        {u.message}
+                      </p>
+                    )}
+                  </article>
+                );
+              })
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
