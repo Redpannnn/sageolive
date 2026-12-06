@@ -4,40 +4,40 @@
  *  The Wedding of Maestro & Farida
  * ─────────────────────────────────────────────────────────────────
  *
- *  Semua asset di-serve lokal dari /public/assets/wedding biar
- *  100% pasti jalan (link jsDelivr buat SLIDE-5.mp4 rusak karena
- *  limit ukuran package 50MB). Kalau mau balik ke CDN tinggal
- *  ganti string di bawah.
+ *  Semua asset di-serve melalui jsDelivr CDN (repo aset-memoraa).
  */
-const BASE = "/assets/wedding";
+const BASE = "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/SAGE-OLIVE";
+const GALLERY_BASE = "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/Maestro-Septi";
 
 export const ASSET = {
   /** Video cover (slide 1) — amplop */
-  cover: `${BASE}/SLIDE-1.mp4`,
+  cover: `${BASE}/SLIDE1.mp4`,
   /** Video pembuka (slide 2) — QS. Ar-Rum: 21 */
-  opening: `${BASE}/SLIDE-2.mp4`,
-  /** Kartu ayat (slide 3) */
-  quote: `${BASE}/slide3.jpg`,
-  /** Kartu mempelai (slide 4) */
-  couple: `${BASE}/slide4.jpg`,
+  opening: `${BASE}/SLIDE2.mp4`,
+  /** Video ayat (slide 3) */
+  quote: `${BASE}/SLIDE3.mp4`,
+  /** Video mempelai (slide 4) */
+  couple: `${BASE}/SLIDE4.mp4`,
   /** Video save the date (slide 5) — ada border/frame ornamental di atas */
-  saveTheDate: `${BASE}/SLIDE-5.mp4`,
+  saveTheDate: `${BASE}/SLIDE5.mp4`,
   /** Kartu akad & resepsi (slide 6) */
-  event: `${BASE}/slide6.jpg`,
+  event: `${BASE}/SLIDE6.jpg`,
   /** Background galeri & gift (slide 7) + RSVP (slide 8) */
   wallpaper: `${BASE}/BG.jpg`,
   /** Kartu penutup (slide 9) */
-  closing: `${BASE}/slide9.jpg`,
+  closing: `${BASE}/SLIDE9.jpg`,
   /** Lagu latar (auto play saat slide 2 dibuka) */
-  music: "/music/tiaraanidini.mp3",
+  music: `${BASE}/tiaraanidini.mp3`,
 };
 
-/** Foto galeri (preview besar + thumbnail kecil). */
+/** Foto galeri (preview besar + thumbnail kecil) dari folder Maestro-Septi (nomor 4-9). */
 export const GALLERY_PHOTOS = [
-  `${BASE}/p10.jpg`,
-  `${BASE}/p9.jpg`,
-  `${BASE}/p8.jpg`,
-  `${BASE}/p7.jpg`,
+  `${GALLERY_BASE}/4.jpg`,
+  `${GALLERY_BASE}/5.jpg`,
+  `${GALLERY_BASE}/6.jpg`,
+  `${GALLERY_BASE}/7.jpg`,
+  `${GALLERY_BASE}/8.jpg`,
+  `${GALLERY_BASE}/9.jpg`,
 ];
 
 export const WEDDING = {
@@ -68,7 +68,7 @@ export const GIFTS = [
 ];
 
 /**
- * Posisi area countdown di video SLIDE-5.mp4 (1080x1920).
+ * Posisi area countdown di video SLIDE5.mp4 (1080x1920).
  * Diukur dari frame video: border ornamental di atas,
  * area dalam border kira-kira x 20–80%, y 20–40%.
  * Semua nilai dalam persen terhadap ukuran natural video.
@@ -86,7 +86,7 @@ export const COUNTDOWN_BOX = {
   labelScale: 0.026,
 };
 
-/** Posisi overlay di video cover SLIDE-1.mp4 (1080x1920), dalam persen. */
+/** Posisi overlay di video cover SLIDE1.mp4 (1080x1920), dalam persen. */
 export const COVER_BOX = {
   videoW: 1080,
   videoH: 1920,
