@@ -79,7 +79,7 @@ export const COUNTDOWN_BOX = {
   /** Pusat-x tiap kotak (4 kotak: Hari, Jam, Menit, Detik) */
   centersX: [27.4, 42.5, 57.6, 72.6],
   /** Pusat-y keseluruhan blok countdown (angka + label) */
-  numY: 31.5,
+  numY: 29.5,
   /** Ukuran font angka relatif terhadap lebar video (fraksi) */
   numScale: 0.055,
   /** Ukuran font label relatif terhadap lebar video (fraksi) */
