@@ -108,7 +108,7 @@ export default function Invitation() {
       {opened && (
         <main className="relative mx-auto w-full max-w-[480px] shadow-[0_0_80px_rgba(0,0,0,0.55)]">
           {/* Slide 2 — pembuka QS. Ar-Rum: 21 */}
-          <VideoSlide src={ASSET.opening} />
+          <VideoSlide src={ASSET.opening} fill={false} />
 
           {/* Slide 3 — kartu ayat (ukuran page ngikutin ukuran gambar) */}
           <ImageSlide
