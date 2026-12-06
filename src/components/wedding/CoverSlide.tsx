@@ -51,7 +51,7 @@ export default function CoverSlide({ guestName, onOpen }: CoverSlideProps) {
         className="absolute inset-x-0 z-10 px-8 text-center transition-[top] duration-200"
         style={{ top: nameTop }}
       >
-        <span className="block break-words font-script text-3xl leading-snug text-[#454229] [text-shadow:0_1px_10px_rgba(253,240,241,0.9)] sm:text-4xl">
+        <span className="block break-words font-script text-3xl leading-snug text-[#454229] [text-shadow:0_1px_10px_rgba(235,240,226,0.95)] sm:text-4xl">
           {guestName}
         </span>
       </div>
